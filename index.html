@@ -16,10 +16,10 @@
       --text: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --primary-grad: linear-gradient(135deg, #2563eb 0%, #0f172a 100%);
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-soft: #fff7ed;
+      --primary-grad: linear-gradient(135deg, #0054a6 0%, #ea580c 100%);
       --accent: #f37021;
       --accent-soft: #fff4ec;
       --live-bg: #ecfdf5;
@@ -36,7 +36,7 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #1f2937;
-      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-soft: rgba(251, 146, 60, 0.18);
       --accent-soft: rgba(251, 146, 60, 0.14);
       --live-bg: rgba(16, 185, 129, 0.16);
       --live-text: #6ee7b7;
@@ -716,9 +716,9 @@
         <div class="side-label">Giao diện &amp; Màu chủ đạo</div>
         <div class="theme-row">
           <div class="accent-dots" id="accentPicker">
+            <button type="button" class="accent-dot" data-accent="plx" style="background:#ea580c" title="Cam Petrolimex" aria-label="Cam Petrolimex"></button>
             <button type="button" class="accent-dot" data-accent="indigo" style="background:#2563eb" title="Xanh Indigo" aria-label="Xanh Indigo"></button>
             <button type="button" class="accent-dot" data-accent="emerald" style="background:#059669" title="Xanh Ngọc" aria-label="Xanh Ngọc"></button>
-            <button type="button" class="accent-dot" data-accent="plx" style="background:#ea580c" title="Cam Petrolimex" aria-label="Cam Petrolimex"></button>
             <button type="button" class="accent-dot" data-accent="violet" style="background:#7c3aed" title="Tím Violet" aria-label="Tím Violet"></button>
           </div>
           <button type="button" class="mode-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối">
@@ -1061,7 +1061,7 @@
       category: "Tất cả",
       query: "",
       theme: "light",
-      accent: "indigo",
+      accent: "plx",
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1077,7 +1077,7 @@
     function applyAppearance() {
       const root = document.documentElement;
       root.setAttribute("data-theme", state.theme);
-      const a = ACCENT_THEMES[state.accent] || ACCENT_THEMES.indigo;
+      const a = ACCENT_THEMES[state.accent] || ACCENT_THEMES.plx;
       root.style.setProperty("--primary", a.primary);
       root.style.setProperty("--primary-hover", a.hover);
       root.style.setProperty("--primary-soft", state.theme === "dark" ? a.softDark : a.softLight);
@@ -1099,7 +1099,7 @@
       } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
         state.theme = "dark";
       }
-      const savedAccent = localStorage.getItem("portfolio_accent");
+      const savedAccent = localStorage.getItem("portfolio_accent_v2");
       if (savedAccent && ACCENT_THEMES[savedAccent]) {
         state.accent = savedAccent;
       }
@@ -1114,7 +1114,7 @@
       document.querySelectorAll(".accent-dot").forEach((dot) => {
         dot.addEventListener("click", () => {
           state.accent = dot.dataset.accent;
-          localStorage.setItem("portfolio_accent", state.accent);
+          localStorage.setItem("portfolio_accent_v2", state.accent);
           applyAppearance();
         });
       });
