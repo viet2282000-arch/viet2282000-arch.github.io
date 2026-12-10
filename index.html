@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bộ Công Cụ Tự Động Hóa Nghiệp Vụ &amp; Văn Phòng</title>
-  <meta name="description" content="Kho tổng hợp phần mềm, script tự động hóa xử lý hợp đồng, hóa đơn điện tử, đối chiếu đơn hàng, điền giá ký số và in ấn hàng loạt trên Windows." />
+  <title>Lê Quốc Việt (LPL) — Kho Công Cụ Tự Động Hóa</title>
+  <meta name="description" content="Kho công cụ tự động hóa nghiệp vụ và Web App trực tuyến của Lê Quốc Việt (LPL) — From Petrolimex Vĩnh Phúc with love." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #f4f7fb;
       --surface: #ffffff;
       --surface-subtle: #f1f5f9;
       --text: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
-      --primary: #0054a6;
-      --primary-hover: #003e7e;
-      --primary-soft: #e8f1fb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-grad: linear-gradient(135deg, #2563eb 0%, #0f172a 100%);
       --accent: #f37021;
       --accent-soft: #fff4ec;
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
+      --live-bg: #ecfdf5;
+      --live-text: #047857;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --shadow-md: 0 12px 26px -6px rgba(15, 23, 42, 0.09), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
     }
 
     html[data-theme="dark"] {
@@ -35,13 +36,10 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #1f2937;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --accent: #fb923c;
+      --primary-soft: rgba(59, 130, 246, 0.18);
       --accent-soft: rgba(251, 146, 60, 0.14);
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --success-text: #6ee7b7;
+      --live-bg: rgba(16, 185, 129, 0.16);
+      --live-text: #6ee7b7;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
     }
@@ -56,210 +54,246 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .container {
+    .app-shell {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 22px 20px 40px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
     }
 
-    /* Header */
-    .topbar {
+    /* Sidebar (Layout 4) */
+    .sidebar {
       position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--surface) 86%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 16px;
-      padding: 14px 0;
     }
 
-    .brand {
+    .profile-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: inherit;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary) 0%, #0b1f65 100%);
-      color: #fff;
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary-grad);
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
-      box-shadow: var(--shadow-sm);
+      font-size: 1rem;
+      letter-spacing: 0.03em;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
       border-bottom: 3px solid var(--accent);
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 36px 0 22px;
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
+    .profile-name {
       margin: 0;
-      max-width: 680px;
-      color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
     }
 
-    .hero-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 16px;
-      min-width: 112px;
-      text-align: center;
-    }
-
-    .stat-pill strong {
-      display: block;
-      font-size: 1.25rem;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-pill span {
-      font-size: 0.76rem;
+    .profile-handle {
+      font-size: 0.8rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
-    /* Filter & Search Controls */
-    .controls {
+    .love-banner {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .side-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+      border: 0;
+    }
+
+    .side-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .nav-count {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .accent-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .accent-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .accent-dot:hover {
+      transform: scale(1.1);
+    }
+
+    .accent-dot.active {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .side-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .side-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .side-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Workspace */
+    .main-area {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cat-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .cat-btn:hover {
-      border-color: var(--primary);
-      color: var(--text);
-    }
-
-    .cat-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      gap: 12px;
     }
 
     .search-box {
       position: relative;
       flex: 1 1 280px;
-      max-width: 360px;
     }
 
     .search-box svg {
@@ -276,35 +310,45 @@
       padding: 9px 14px 9px 38px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .search-input:focus {
+      background: var(--surface);
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    /* Project Grid */
+    .stats-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* 2-Column Project Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
-      padding-bottom: 48px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
@@ -315,11 +359,23 @@
       border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
     }
 
+    .card.is-live {
+      border-color: color-mix(in srgb, #10b981 45%, var(--border));
+    }
+
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .cat-tag {
@@ -332,8 +388,30 @@
       color: var(--primary);
     }
 
+    .featured-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--live-bg);
+      color: var(--live-text);
+    }
+
     .meta-ver {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--surface-subtle);
@@ -344,7 +422,7 @@
 
     .card h2 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       line-height: 1.35;
       letter-spacing: -0.01em;
     }
@@ -352,7 +430,7 @@
     .card-desc {
       margin: 0;
       color: var(--text-muted);
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       flex: 1;
     }
 
@@ -363,7 +441,7 @@
     }
 
     .tech-chip {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
@@ -376,7 +454,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .btn {
@@ -387,7 +465,7 @@
       padding: 9px 12px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -415,14 +493,40 @@
       background: var(--primary-hover);
     }
 
+    .btn-live {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-live:hover {
+      background: #047857;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 46px 20px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
       color: var(--text-muted);
+    }
+
+    .main-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .main-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
     }
 
     /* Modal */
@@ -494,7 +598,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .section-box {
@@ -514,9 +618,6 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .section-box p {
@@ -561,98 +662,101 @@
       color: var(--text-muted);
     }
 
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 0 32px;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
+    @media (max-width: 920px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 32px;
+      }
+      .sidebar {
+        position: static;
+      }
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      }
     }
 
     @media (max-width: 640px) {
-      .hero-card { padding: 20px; }
-      .grid { grid-template-columns: 1fr; }
-      .card-actions { grid-template-columns: 1fr; }
-      .search-box { max-width: none; }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+      .nav-list {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <div class="brand-mark">P</div>
+  <div class="app-shell">
+    <!-- Left Sidebar Profile (Mẫu 4) -->
+    <aside class="sidebar">
+      <div class="profile-box">
+        <div class="avatar">LPL</div>
         <div>
-          <div class="brand-title">Kho Công Cụ Tự Động Hóa</div>
-          <div class="brand-sub">GitHub Pages + GitHub Releases (v1.0.0)</div>
+          <h1 class="profile-name">Lê Quốc Việt (LPL)</h1>
+          <div class="profile-handle">@viet2282000-arch</div>
         </div>
-      </a>
-      <div class="topbar-actions">
-        <a class="icon-btn" href="https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
-          Releases v1.0.0
-        </a>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Tối</span>
-        </button>
       </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-card">
+      <div class="love-banner">From Petrolimex Vĩnh Phúc with love ❤️</div>
+
+      <hr class="side-divider" />
+
+      <div>
+        <div class="side-label">Danh mục công cụ</div>
+        <nav class="nav-list" id="categoryFilters" aria-label="Bộ lọc danh mục"></nav>
+      </div>
+
+      <hr class="side-divider" />
+
+      <div>
+        <div class="side-label">Giao diện &amp; Màu chủ đạo</div>
+        <div class="theme-row">
+          <div class="accent-dots" id="accentPicker">
+            <button type="button" class="accent-dot" data-accent="indigo" style="background:#2563eb" title="Xanh Indigo" aria-label="Xanh Indigo"></button>
+            <button type="button" class="accent-dot" data-accent="emerald" style="background:#059669" title="Xanh Ngọc" aria-label="Xanh Ngọc"></button>
+            <button type="button" class="accent-dot" data-accent="plx" style="background:#ea580c" title="Cam Petrolimex" aria-label="Cam Petrolimex"></button>
+            <button type="button" class="accent-dot" data-accent="violet" style="background:#7c3aed" title="Tím Violet" aria-label="Tím Violet"></button>
+          </div>
+          <button type="button" class="mode-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="side-links">
+        <a class="side-link" href="https://github.com/viet2282000-arch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="side-link" href="https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </aside>
+
+    <!-- Right Workspace -->
+    <main class="main-area">
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Tìm nhanh công cụ theo tên, chức năng, công nghệ..." />
+        </div>
+        <div class="stats-chip" id="statsChip">8 Tool (.zip) + 1 Live Web App</div>
+      </div>
+
+      <section class="grid" id="projectGrid" aria-live="polite"></section>
+
+      <footer class="main-footer">
+        <div><strong>Lê Quốc Việt (LPL)</strong> · From Petrolimex Vĩnh Phúc with love ❤️</div>
         <div>
-          <span class="hero-badge">Open Source · Đã làm sạch bảo mật</span>
-          <h1>Bộ Công Cụ Tự Động Hóa Nghiệp Vụ &amp; Văn Phòng</h1>
-          <p>
-            Tổng hợp các phần mềm desktop, web cục bộ và script tự động hóa quy trình quản lý hợp đồng,
-            chuyển tiếp &amp; tải hóa đơn điện tử, đối chiếu đơn hàng, điền giá ký số và in ấn hàng loạt.
-            Tất cả gói tải về đều đã gỡ thông tin nội bộ và đi kèm file cấu hình mẫu để bạn tùy biến ngay.
-          </p>
+          <a href="https://github.com/viet2282000-arch/viet2282000-arch.github.io" target="_blank" rel="noopener noreferrer">GitHub Pages &amp; Releases v1.0.0</a>
         </div>
-        <div class="hero-stats">
-          <div class="stat-pill">
-            <strong id="statTotal">8</strong>
-            <span>Công cụ</span>
-          </div>
-          <div class="stat-pill">
-            <strong>v1.0.0</strong>
-            <span>Phiên bản</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="controls" aria-label="Bộ lọc và tìm kiếm dự án">
-      <div class="categories" id="categoryFilters"></div>
-      <div class="search-box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="Tìm theo tên, chức năng, công nghệ..." />
-      </div>
-    </section>
-
-    <section class="grid" id="projectGrid" aria-live="polite"></section>
-  </main>
-
-  <footer class="container footer">
-    <div>Xuất bản qua GitHub Pages · Lưu trữ tệp cài đặt tại GitHub Releases.</div>
-    <div>
-      <a href="https://github.com/viet2282000-arch/viet2282000-arch.github.io" target="_blank" rel="noopener noreferrer">Mã nguồn Repository</a>
-    </div>
-  </footer>
+      </footer>
+    </main>
+  </div>
 
   <!-- Detail Guide Modal -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -690,11 +794,68 @@
   </div>
 
   <script>
+    const ACCENT_THEMES = {
+      indigo: {
+        primary: "#2563eb",
+        hover: "#1d4ed8",
+        softLight: "#eff6ff",
+        softDark: "rgba(59, 130, 246, 0.18)",
+        grad: "linear-gradient(135deg, #2563eb 0%, #0f172a 100%)",
+      },
+      emerald: {
+        primary: "#059669",
+        hover: "#047857",
+        softLight: "#ecfdf5",
+        softDark: "rgba(16, 185, 129, 0.18)",
+        grad: "linear-gradient(135deg, #059669 0%, #064e3b 100%)",
+      },
+      plx: {
+        primary: "#ea580c",
+        hover: "#c2410c",
+        softLight: "#fff7ed",
+        softDark: "rgba(251, 146, 60, 0.18)",
+        grad: "linear-gradient(135deg, #0054a6 0%, #ea580c 100%)",
+      },
+      violet: {
+        primary: "#7c3aed",
+        hover: "#6d28d9",
+        softLight: "#f5f3ff",
+        softDark: "rgba(139, 92, 246, 0.2)",
+        grad: "linear-gradient(135deg, #7c3aed 0%, #312e81 100%)",
+      },
+    };
+
     const PROJECTS = [
+      {
+        id: "tinh-thua-thieu-xang-dau",
+        title: "Tính Thừa / Thiếu Giao Nhận Xăng Dầu Xe Xitec",
+        category: "🌐 Web App Trực tuyến",
+        badge: "Live Web App",
+        isWebApp: true,
+        version: "PWA Live",
+        fileName: "Chạy trực tiếp trên trình duyệt (Điện thoại & Máy tính)",
+        fileSize: "Online / Offline PWA",
+        tech: ["HTML5 / Vanilla JS", "PWA Offline", "Mobile & Desktop", "In PDF"],
+        downloadUrl: "https://viet2282000-arch.github.io/tinh-thua-thieu-xang-dau/",
+        shortDesc: "Ứng dụng Web/PWA chạy trực tiếp trên điện thoại và máy tính giúp tính tự động lượng xăng/dầu thừa hoặc thiếu khi nhập hàng xe xitec nhiều ngăn theo nhiệt độ thực tế, nhiệt độ hóa đơn, chiều cao xitec chuẩn, thực tế đo, barem dung tích cổ téc và định mức hao hụt theo quãng đường (km), tách riêng tổng hợp Xăng và Dầu.",
+        usageSteps: [
+          "Bấm nút <strong>Mở Web App ↗</strong> để mở trực tiếp trang <code>https://viet2282000-arch.github.io/tinh-thua-thieu-xang-dau/</code> trên điện thoại hoặc máy tính (không cần cài đặt).",
+          "Điền thông số vào các <strong>Ô VIỀN ĐỎ</strong>: nhập <strong>Quãng đường vận chuyển (km)</strong> và thông số từng ngăn xe gồm <code>Nhiệt độ thực tế</code>, <code>Nhiệt độ hóa đơn</code>, <code>Số lít thực tế (LTT)</code>, <code>Xitec chuẩn (mm)</code>, <code>TT đo (mm)</code> và <code>Barem dung tích cổ téc</code> theo giấy kiểm định xe (hỗ trợ gõ dấu phẩy <code>30,5</code> hoặc dấu chấm <code>30.5</code>).",
+          "Bấm <strong>+ Thêm ngăn Xăng</strong> hoặc <strong>+ Thêm ngăn Dầu</strong> tùy theo cấu tạo xe; thanh kết quả ghim cố định ở mép trên sẽ tự động báo ngay số lít <strong>Thừa / Thiếu / Đủ</strong> riêng cho Xăng và Dầu.",
+          "Trên điện thoại có thể chọn <strong>Thêm vào màn hình chính (Add to Home Screen)</strong> để dùng offline tại bãi xe khi không có mạng, hoặc bấm <strong>In / Lưu PDF</strong> để xuất biên bản kiểm tra."
+        ],
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình kiểm tra, giao nhận xăng dầu xe xitec thực tế tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        customizationGuide: [
+          "<strong>Áp dụng ngay cho mọi cửa hàng/đại lý:</strong> Quãng đường (km), số lượng ngăn xe và barem dung tích cổ téc đều nhập trực tiếp trên màn hình nên cửa hàng nào cũng sử dụng được ngay theo giấy kiểm định xe thực tế.",
+          "<strong>Tùy biến mặt hàng &amp; hệ số định mức hao hụt:</strong> Mã nguồn mở đặt tại <code>https://github.com/viet2282000-arch/tinh-thua-thieu-xang-dau</code> — mở file <code>index.html</code> nếu bạn muốn thêm chủng loại hàng hóa hoặc điều chỉnh hệ số định mức hao hụt theo quy chế riêng của đơn vị."
+        ]
+      },
       {
         id: "quan-ly-hop-dong-ai",
         title: "Quản lý Hợp đồng AI (Local Web App)",
         category: "Hợp đồng & Pháp chế",
+        badge: "Nổi bật",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "QuanLyHopDong_AI_v1.0.0.zip",
         fileSize: "268 KB",
@@ -708,7 +869,7 @@
           "Bấm đúp file <code>start.bat</code>: script sẽ tự tạo môi trường ảo <code>backend\\.venv</code>, cài thư viện Python, chạy máy chủ Backend cổng <code>8000</code> và Frontend Vite cổng <code>5173</code> rồi tự mở trình duyệt.",
           "Nếu muốn mở ở chế độ cửa sổ ứng dụng độc lập (dùng sẵn giao diện đã build trong <code>frontend\\dist</code>), chạy <code>python desktop_app.py</code> hoặc chạy <code>build_exe.bat</code> để tự đóng gói file <code>.exe</code>."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Cấu hình API &amp; thư mục lưu PDF:</strong> Sửa file <code>backend\\.env</code> các biến <code>GEMINI_API_KEY</code>, <code>GEMINI_MODEL</code> và <code>CONTRACTS_STORAGE_DIR</code> (đường dẫn thư mục OneDrive hoặc ổ đĩa mạng dùng chung của đơn vị bạn).",
           "<strong>Thông tin đơn vị, danh sách cửa hàng &amp; cảnh báo hết hạn:</strong> Chỉnh trực tiếp tại tab <strong>Cài đặt</strong> trên giao diện web (logo, danh sách cửa hàng/phòng ban quản lý, số ngày cảnh báo sắp hết hạn).",
@@ -719,6 +880,8 @@
         id: "soan-hop-dong-ban-buon",
         title: "Soạn Hợp đồng & Phụ lục Bán buôn",
         category: "Hợp đồng & Pháp chế",
+        badge: "",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "SoanHopDong_BanBuon_v1.0.0.zip",
         fileSize: "83 KB",
@@ -732,7 +895,7 @@
           "Bấm đúp vào <code>Chay_Tool_Hop_Dong.bat</code> để mở giao diện 2 tab (Tab 1: Hợp đồng chính, Tab 2: Phụ lục). Bạn cũng có thể chạy <code>Tao_Shortcut_Petrolimex.bat</code> để tạo lối tắt ngoài Desktop.",
           "Chọn khối quản lý, kiểu thanh toán, điền thông tin Bên B và bấm <strong>Xuất file Word (.docx)</strong>; file được tự động phân loại vào thư mục <code>output\\</code>."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Thông tin Bên A &amp; Tài khoản ngân hàng:</strong> Mở file <code>contract_generator.py</code>, tìm lớp <code>ContractData</code> và sửa các biến <code>ben_a_ten</code>, <code>ben_a_dia_chi</code>, <code>ben_a_dien_thoai</code>, <code>ben_a_mst</code>, và <code>ben_a_tai_khoan</code> (thay các biến giả <code>YOUR_BANK_ACCOUNT_1..3</code> bằng số tài khoản thật của đơn vị bạn).",
           "<strong>Người đại diện &amp; Giấy ủy quyền:</strong> Sửa từ điển <code>BEN_A_PRESETS</code>, <code>DEFAULT_UQ_AUTHORIZER</code> trong <code>contract_generator.py</code> hoặc chỉnh trực tiếp trên UI và lưu vào <code>config.json</code>.",
@@ -743,6 +906,8 @@
         id: "chuyen-tiep-hoa-don-outlook",
         title: "Chuyển tiếp & Lưu trữ Hóa đơn Outlook",
         category: "Hóa đơn & Kế toán",
+        badge: "",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "ChuyenTiep_HoaDon_Outlook_v1.0.0.zip",
         fileSize: "26 KB",
@@ -756,7 +921,7 @@
           "Sao chép <code>.env.example</code> thành <code>.env</code>, điền các email nội bộ và đường dẫn OneDrive của bạn.",
           "Chạy <code>python main.py --login</code> để đăng nhập Outlook Web 1 lần, chạy thử an toàn với <code>python main.py --once --test</code> (không gửi mail thật), kiểm tra log ổn rồi sửa <code>TEST_MODE=False</code> trong <code>.env</code> để chạy thật. (Hoặc làm theo <code>POWER_AUTOMATE_GUIDE.md</code> để chạy 24/7 trên cloud Microsoft)."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Email nguồn, mẫu email nhận &amp; thư mục lưu trữ:</strong> Sửa file <code>.env</code> các biến <code>OUTLOOK_FOLDER_NAME</code>, <code>OUTLOOK_FOLDER_URL</code>, <code>EXPECTED_SENDER</code>, <code>STORE_EMAIL_TEMPLATE</code>, <code>DEFAULT_TO_EMAIL</code>, <code>CC_EMAIL</code>, <code>ONEDRIVE_ROOT</code> và <code>ONEDRIVE_ARCHIVE_FOLDER</code>.",
           "<strong>Tự động nhận diện OneDrive:</strong> Nếu tên thư mục OneDrive công ty bạn khác mặc định, điền thẳng vào <code>ONEDRIVE_ROOT</code> hoặc sửa biến <code>keyword</code> trong hàm <code>detect_onedrive_root</code> của file <code>config.py</code>.",
@@ -764,31 +929,11 @@
         ]
       },
       {
-        id: "in-pdf-hang-loat",
-        title: "Công cụ In PDF Hàng Loạt",
-        category: "Tiện ích Văn phòng",
-        version: "v1.0.0",
-        fileName: "In_PDF_HangLoat_v1.0.0.zip",
-        fileSize: "29 KB",
-        tech: ["PowerShell", "WinForms", "Windows Print API", "Zero-Install"],
-        downloadUrl: "https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/download/v1.0.0/In_PDF_HangLoat_v1.0.0.zip",
-        shortDesc: "Công cụ giao diện trực quan chạy trực tiếp trên Windows (không cần cài Python hay phần mềm bên thứ ba), cho phép kéo-thả hàng loạt file hoặc thư mục PDF (hóa đơn, phiếu xuất, hợp đồng), tự quét số trang, tùy chọn máy in, khổ giấy, số bản, in 1/2 mặt và xếp hàng in tự động.",
-        usageSteps: [
-          "Tải file <code>In_PDF_HangLoat_v1.0.0.zip</code> và giải nén vào một thư mục trên máy Windows 10/11.",
-          "Không cần cài đặt thêm môi trường lập trình hay thư viện nào.",
-          "Bấm đúp vào file <code>Chay_In_PDF_Hang_Loat.bat</code> để mở phần mềm (hoặc bấm <code>Tao_Shortcut_Petrolimex.bat</code> để tạo shortcut trên Desktop).",
-          "Kéo-thả các file <code>.pdf</code> (hoặc cả thư mục chứa PDF) vào vùng danh sách, chọn máy in Windows, cấu hình số bản/in 2 mặt/khổ giấy và bấm <strong>Bắt đầu in</strong>."
-        ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
-        customizationGuide: [
-          "<strong>Đổi tên shortcut &amp; mô tả ứng dụng:</strong> Mở file <code>pdf_batch_printer.ps1</code>, tìm hàm <code>New-PetrolimexShortcuts</code> và chỉnh biến <code>$shortcutName</code>, <code>$sc.Description</code>.",
-          "<strong>Thay đổi nhận diện thương hiệu (Logo, Icon, Bảng màu):</strong> Thay thế file <code>assets\\petrolimex.ico</code> và <code>assets\\petrolimex_header_logo.png</code> bằng icon/logo của đơn vị bạn; sửa các mã màu hex dưới đoạn chú thích <code># Petrolimex corporate palette</code> trong <code>pdf_batch_printer.ps1</code>."
-        ]
-      },
-      {
         id: "tai-hoa-don-hang-loat",
         title: "Tải Hóa đơn Điện tử Hàng Loạt",
         category: "Hóa đơn & Kế toán",
+        badge: "",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "Tai_HoaDon_HangLoat_v1.0.0.zip",
         fileSize: "60 KB",
@@ -801,7 +946,7 @@
           "Bấm đúp vào <code>BAM DE CHAY.bat</code>: ở lần đầu tiên, script tự tạo môi trường ảo tại <code>%LOCALAPPDATA%\\tai_hoa_don_tu_dong_runtime</code>, cài FastAPI, Playwright, <code>ddddocr</code>, Chromium rồi tự mở trình duyệt tại <code>http://127.0.0.1:8010</code>.",
           "Tải lên file Excel danh sách mã tra cứu (hoặc dán danh sách mã), chọn thư mục lưu file tại mục <code>output\\</code> và bấm <strong>Bắt đầu tải</strong>. Khi xong có thể xuất bảng lịch sử ra Excel."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Thay đổi cổng tra cứu hóa đơn:</strong> Copy <code>.env.example</code> thành <code>.env</code> và sửa biến <code>INVOICE_PORTAL_URL</code> trỏ tới trang tra cứu của nhà cung cấp hóa đơn bạn sử dụng.",
           "<strong>Điều chỉnh bộ chọn DOM khi đổi cổng hóa đơn:</strong> Mở file <code>downloader.py</code>, cập nhật các hằng số <code>FORM_SELECTOR</code>, <code>CODE_INPUT_SELECTOR</code>, <code>CAPTCHA_IMG_SELECTOR</code>, <code>CAPTCHA_INPUT_SELECTOR</code>, <code>SUBMIT_BUTTON_SELECTOR</code> và <code>RESULT_TABLE_SELECTOR</code> theo HTML trang mới.",
@@ -809,33 +954,11 @@
         ]
       },
       {
-        id: "doi-chieu-don-hang-dmn",
-        title: "Bot Đối chiếu Đơn hàng ↔ Hóa đơn DMN",
-        category: "Báo cáo & Đối soát",
-        version: "v1.0.0",
-        fileName: "DoiChieu_DonHang_DMN_v1.0.0.zip",
-        fileSize: "213 KB",
-        tech: ["Office Scripts (TS)", "Power Automate", "Microsoft Teams", "Python openpyxl"],
-        downloadUrl: "https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/download/v1.0.0/DoiChieu_DonHang_DMN_v1.0.0.zip",
-        shortDesc: "Bộ engine Office Scripts chạy 24/7 trên Microsoft 365 (SharePoint + OneDrive + Teams) tự động đọc file Excel đơn hàng nhiều định dạng, quét file XML hóa đơn, đối trừ FIFO theo ngày từ quá khứ tới hiện tại, cảnh báo thiếu/vượt/chưa có đơn trên Teams và xuất báo cáo Excel định dạng sẵn.",
-        usageSteps: [
-          "Tải <code>DoiChieu_DonHang_DMN_v1.0.0.zip</code> và giải nén.",
-          "Cài <strong>Python 3.10+</strong> và thư viện <code>pip install openpyxl</code> (khuyến nghị cài thêm <strong>Node.js 22+</strong> nếu muốn chạy kiểm thử bộ máy bằng <code>node test_engine.mjs</code>).",
-          "Sao chép <code>.env.example</code> thành <code>.env</code> (nếu muốn tùy chỉnh đường dẫn xuất) rồi chạy <code>python build_tracker_workbook.py</code> để tạo file sổ cái <code>TheoDoi_DoiChieu_DMN.xlsx</code> và tải lên thư mục làm việc trên OneDrive của bạn.",
-          "Chạy <code>python build_osts_files.py</code> để đóng gói 2 file <code>DMN_ParseOrderFile.osts</code> và <code>DMN_ReconcileEngine.osts</code> vào thư mục <code>dist_osts\\</code>, sau đó copy vào thư mục <code>Documents\\Office Scripts</code> trên OneDrive.",
-          "Tham khảo hướng dẫn chi tiết trong file <code>HuongDan_Bot_DoiChieu_DMN.html</code> (hoặc bản PDF đi kèm) để gắn vào các luồng Power Automate &amp; kênh Microsoft Teams của bạn."
-        ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
-        customizationGuide: [
-          "<strong>Đường dẫn sổ cái &amp; Office Scripts:</strong> Chỉnh biến <code>OSTS_OUTPUT_DIR</code> trong <code>build_osts_files.py</code> và <code>TRACKER_WORKBOOK_PATH</code> trong <code>build_tracker_workbook.py</code> (hoặc qua biến môi trường <code>.env</code>).",
-          "<strong>Thay đổi mẫu cột Excel đơn hàng &amp; tên hàng hóa:</strong> Mở file <code>TheoDoi_DoiChieu_DMN.xlsx</code> → sheet <code>CauHinh</code> để sửa bảng <code>tblCauHinh</code> (từ khóa tiêu đề cột <code>COL_STT</code>, <code>COL_ITEM</code>, <code>COL_QTY</code>, <code>PKD_ALIASES</code>) và bảng <code>tblTuDien</code> (ánh xạ tên hàng đơn đặt ↔ tên hàng hóa đơn XML).",
-          "<strong>Chuẩn hóa mã đơn vị &amp; quy cách đóng gói riêng:</strong> Chỉnh logic chuẩn hóa tên cửa hàng/kho và quy đổi quy cách trong <code>scripts\\DMN_ParseOrderFile.ts</code> và <code>scripts\\DMN_ReconcileEngine.ts</code> rồi chạy lại <code>build_osts_files.py</code>."
-        ]
-      },
-      {
         id: "dien-gia-ky-so",
         title: "Điền Giá Thông báo & Xuất Word Ký số",
         category: "Giá bán & Nghiệp vụ",
+        badge: "",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "DienGia_KySo_v1.0.0.zip",
         fileSize: "388 KB",
@@ -849,7 +972,7 @@
           "Trong giao diện: nạp file Excel bảng giá, chọn <strong>Kỳ áp dụng</strong>, nạp các file mẫu <code>.docx</code> tại tab <em>Kho file mẫu Word</em> (nếu dùng mẫu riêng), tích chọn khách hàng và bấm <strong>Xuất file Word ký số</strong>.",
           "Kiểm tra bảng đối chiếu chênh lệch giá ngay trên màn hình và lấy toàn bộ file Word đầu ra trong thư mục <code>Output\\</code>."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Thay đổi biểu mẫu thông báo &amp; thẻ ký số nội bộ:</strong> Chỉnh sửa các file Word mẫu gốc (<code>FILE GỐC DẦU.docx</code>, <code>FILE GỐC DẦU MỚI.docx</code>, <code>FILE GỐC XĂNG VÀ DẦU.docx</code>) theo tên đơn vị, tiêu đề văn bản và thẻ ký của hệ thống eOffice bạn dùng, đồng thời cập nhật hằng <code>SIGN_TAGS</code> trong <code>dien_gia.py</code>.",
           "<strong>Cấu hình danh sách mẫu riêng &amp; tên khách hàng:</strong> Copy <code>tool_config.example.json</code> thành <code>tool_config.json</code> để trỏ tới file mẫu từng nhóm; chỉnh từ điển <code>CUSTOMER_ALIASES</code>, <code>PRODUCT_LABELS</code>, <code>WORD_PRODUCT_NAMES</code> và <code>TEMPLATE_SLOT_DEFAULTS</code> trong <code>dien_gia.py</code>.",
@@ -860,6 +983,8 @@
         id: "cai-gia-egas-automator",
         title: "Cài giá Bán buôn DMN lên EGAS",
         category: "Giá bán & Nghiệp vụ",
+        badge: "",
+        isWebApp: false,
         version: "v1.0.0",
         fileName: "CaiGia_EGAS_Automator_v1.0.0.zip",
         fileSize: "116 KB",
@@ -873,11 +998,61 @@
           "Bấm <strong>Mở trình duyệt EGAS</strong> và đăng nhập 1 lần (phiên đăng nhập được giữ cục bộ trong <code>data\\browser_profile</code>).",
           "Chọn <strong>Cửa hàng</strong> và <strong>Tháng/Năm</strong> → nạp file <strong>Bảng giá</strong> (tự lưu lại cho những lần sau) → bấm <strong>Quét mã hàng từ NXT EGAS</strong> → nạp các file PDF hóa đơn để đối chiếu giá → kiểm tra bảng xem trước rồi bấm <strong>Tự động điền lên EGAS</strong>."
         ],
-        originNote: "Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
         customizationGuide: [
           "<strong>Danh sách cửa hàng &amp; tiền tố mã đơn vị:</strong> Mở file <code>stores.py</code> để chỉnh bộ mã cửa hàng <code>STORE_NUMBERS</code> và tiền tố <code>code</code> (mặc định đang ghép tiền tố <code>202</code>) cho khớp với mã đơn vị của chi nhánh/công ty bạn trên EGAS.",
           "<strong>Đường dẫn hệ thống EGAS:</strong> Sửa trong <code>.env</code> (<code>EGAS_HOME_URL</code>) hoặc các hằng số <code>EGAS_HOME_URL</code>, <code>EGAS_NXT_URL</code> ở đầu file <code>egas_bot.py</code>.",
           "<strong>Mẫu bảng giá &amp; hóa đơn PDF:</strong> Nếu bảng giá hoặc hóa đơn đầu vào có cấu trúc cột khác, điều chỉnh bộ phân tích trong <code>parsers.py</code> và <code>ocr_parser.py</code>."
+        ]
+      },
+      {
+        id: "doi-chieu-don-hang-dmn",
+        title: "Bot Đối chiếu Đơn hàng ↔ Hóa đơn DMN",
+        category: "Báo cáo & Đối soát",
+        badge: "",
+        isWebApp: false,
+        version: "v1.0.0",
+        fileName: "DoiChieu_DonHang_DMN_v1.0.0.zip",
+        fileSize: "213 KB",
+        tech: ["Office Scripts (TS)", "Power Automate", "Microsoft Teams", "openpyxl"],
+        downloadUrl: "https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/download/v1.0.0/DoiChieu_DonHang_DMN_v1.0.0.zip",
+        shortDesc: "Bộ engine Office Scripts chạy 24/7 trên Microsoft 365 (SharePoint + OneDrive + Teams) tự động đọc file Excel đơn hàng nhiều định dạng, quét file XML hóa đơn, đối trừ FIFO theo ngày từ quá khứ tới hiện tại, cảnh báo thiếu/vượt/chưa có đơn trên Teams và xuất báo cáo Excel định dạng sẵn.",
+        usageSteps: [
+          "Tải <code>DoiChieu_DonHang_DMN_v1.0.0.zip</code> và giải nén.",
+          "Cài <strong>Python 3.10+</strong> và thư viện <code>pip install openpyxl</code> (khuyến nghị cài thêm <strong>Node.js 22+</strong> nếu muốn chạy kiểm thử bộ máy bằng <code>node test_engine.mjs</code>).",
+          "Sao chép <code>.env.example</code> thành <code>.env</code> (nếu muốn tùy chỉnh đường dẫn xuất) rồi chạy <code>python build_tracker_workbook.py</code> để tạo file sổ cái <code>TheoDoi_DoiChieu_DMN.xlsx</code> và tải lên thư mục làm việc trên OneDrive của bạn.",
+          "Chạy <code>python build_osts_files.py</code> để đóng gói 2 file <code>DMN_ParseOrderFile.osts</code> và <code>DMN_ReconcileEngine.osts</code> vào thư mục <code>dist_osts\\</code>, sau đó copy vào thư mục <code>Documents\\Office Scripts</code> trên OneDrive.",
+          "Tham khảo hướng dẫn chi tiết trong file <code>HuongDan_Bot_DoiChieu_DMN.html</code> (hoặc bản PDF đi kèm) để gắn vào các luồng Power Automate &amp; kênh Microsoft Teams của bạn."
+        ],
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        customizationGuide: [
+          "<strong>Đường dẫn sổ cái &amp; Office Scripts:</strong> Chỉnh biến <code>OSTS_OUTPUT_DIR</code> trong <code>build_osts_files.py</code> và <code>TRACKER_WORKBOOK_PATH</code> trong <code>build_tracker_workbook.py</code> (hoặc qua biến môi trường <code>.env</code>).",
+          "<strong>Thay đổi mẫu cột Excel đơn hàng &amp; tên hàng hóa:</strong> Mở file <code>TheoDoi_DoiChieu_DMN.xlsx</code> → sheet <code>CauHinh</code> để sửa bảng <code>tblCauHinh</code> (từ khóa tiêu đề cột <code>COL_STT</code>, <code>COL_ITEM</code>, <code>COL_QTY</code>, <code>PKD_ALIASES</code>) và bảng <code>tblTuDien</code> (ánh xạ tên hàng đơn đặt ↔ tên hàng hóa đơn XML).",
+          "<strong>Chuẩn hóa mã đơn vị &amp; quy cách đóng gói riêng:</strong> Chỉnh logic chuẩn hóa tên cửa hàng/kho và quy đổi quy cách trong <code>scripts\\DMN_ParseOrderFile.ts</code> và <code>scripts\\DMN_ReconcileEngine.ts</code> rồi chạy lại <code>build_osts_files.py</code>."
+        ]
+      },
+      {
+        id: "in-pdf-hang-loat",
+        title: "Công cụ In PDF Hàng Loạt",
+        category: "Tiện ích Văn phòng",
+        badge: "",
+        isWebApp: false,
+        version: "v1.0.0",
+        fileName: "In_PDF_HangLoat_v1.0.0.zip",
+        fileSize: "29 KB",
+        tech: ["PowerShell", "WinForms", "Windows Print API", "Zero-Install"],
+        downloadUrl: "https://github.com/viet2282000-arch/viet2282000-arch.github.io/releases/download/v1.0.0/In_PDF_HangLoat_v1.0.0.zip",
+        shortDesc: "Công cụ giao diện trực quan chạy trực tiếp trên Windows (không cần cài Python hay phần mềm bên thứ ba), cho phép kéo-thả hàng loạt file hoặc thư mục PDF (hóa đơn, phiếu xuất, hợp đồng), tự quét số trang, tùy chọn máy in, khổ giấy, số bản, in 1/2 mặt và xếp hàng in tự động.",
+        usageSteps: [
+          "Tải file <code>In_PDF_HangLoat_v1.0.0.zip</code> và giải nén vào một thư mục trên máy Windows 10/11.",
+          "Không cần cài đặt thêm môi trường lập trình hay thư viện nào.",
+          "Bấm đúp vào file <code>Chay_In_PDF_Hang_Loat.bat</code> để mở phần mềm (hoặc bấm <code>Tao_Shortcut_Petrolimex.bat</code> để tạo shortcut trên Desktop).",
+          "Kéo-thả các file <code>.pdf</code> (hoặc cả thư mục chứa PDF) vào vùng danh sách, chọn máy in Windows, cấu hình số bản/in 2 mặt/khổ giấy và bấm <strong>Bắt đầu in</strong>."
+        ],
+        originNote: "<strong>From Petrolimex Vĩnh Phúc with love ❤️</strong> — Dự án này ban đầu được xây dựng để phục vụ quy trình công việc tại <strong>Chi nhánh Petrolimex Vĩnh Phúc</strong>.",
+        customizationGuide: [
+          "<strong>Đổi tên shortcut &amp; mô tả ứng dụng:</strong> Mở file <code>pdf_batch_printer.ps1</code>, tìm hàm <code>New-PetrolimexShortcuts</code> và chỉnh biến <code>$shortcutName</code>, <code>$sc.Description</code>.",
+          "<strong>Thay đổi nhận diện thương hiệu (Logo, Icon, Bảng màu):</strong> Thay thế file <code>assets\\petrolimex.ico</code> và <code>assets\\petrolimex_header_logo.png</code> bằng icon/logo của đơn vị bạn; sửa các mã màu hex dưới đoạn chú thích <code># Petrolimex corporate palette</code> trong <code>pdf_batch_printer.ps1</code>."
         ]
       }
     ];
@@ -885,6 +1060,8 @@
     const state = {
       category: "Tất cả",
       query: "",
+      theme: "light",
+      accent: "indigo",
     };
 
     const $ = (id) => document.getElementById(id);
@@ -897,26 +1074,49 @@
         .replace(/đ/g, "d");
     }
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("portfolio_theme", theme);
-      const isDark = theme === "dark";
+    function applyAppearance() {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", state.theme);
+      const a = ACCENT_THEMES[state.accent] || ACCENT_THEMES.indigo;
+      root.style.setProperty("--primary", a.primary);
+      root.style.setProperty("--primary-hover", a.hover);
+      root.style.setProperty("--primary-soft", state.theme === "dark" ? a.softDark : a.softLight);
+      root.style.setProperty("--primary-grad", a.grad);
+
+      const isDark = state.theme === "dark";
       $("themeIcon").textContent = isDark ? "☀️" : "🌙";
       $("themeLabel").textContent = isDark ? "Sáng" : "Tối";
+
+      document.querySelectorAll(".accent-dot").forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.accent === state.accent);
+      });
     }
 
-    function initTheme() {
-      const saved = localStorage.getItem("portfolio_theme");
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
+    function initAppearance() {
+      const savedTheme = localStorage.getItem("portfolio_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        state.theme = savedTheme;
       } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        applyTheme("dark");
-      } else {
-        applyTheme("light");
+        state.theme = "dark";
       }
+      const savedAccent = localStorage.getItem("portfolio_accent");
+      if (savedAccent && ACCENT_THEMES[savedAccent]) {
+        state.accent = savedAccent;
+      }
+      applyAppearance();
+
       $("themeToggle").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        applyTheme(cur === "dark" ? "light" : "dark");
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("portfolio_theme", state.theme);
+        applyAppearance();
+      });
+
+      document.querySelectorAll(".accent-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          state.accent = dot.dataset.accent;
+          localStorage.setItem("portfolio_accent", state.accent);
+          applyAppearance();
+        });
       });
     }
 
@@ -925,14 +1125,14 @@
       for (const p of PROJECTS) {
         counts[p.category] = (counts[p.category] || 0) + 1;
       }
-      const cats = Object.keys(counts);
       const container = $("categoryFilters");
       container.innerHTML = "";
-      for (const cat of cats) {
+      for (const cat of Object.keys(counts)) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cat-btn" + (state.category === cat ? " active" : "");
-        btn.textContent = `${cat} (${counts[cat]})`;
+        btn.className = "nav-btn" + (state.category === cat ? " active" : "");
+        const label = cat === "Tất cả" ? "★ Tất cả công cụ" : cat;
+        btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="nav-count">${counts[cat]}</span>`;
         btn.addEventListener("click", () => {
           state.category = cat;
           renderCategories();
@@ -973,10 +1173,21 @@
 
       for (const p of filtered) {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card" + (p.isWebApp ? " is-live" : "");
+        const badgeHtml = p.isWebApp
+          ? `<span class="live-tag">● ${escapeHtml(p.badge)}</span>`
+          : (p.badge ? `<span class="featured-tag">${escapeHtml(p.badge)}</span>` : "");
+
+        const actionBtn = p.isWebApp
+          ? `<a class="btn btn-live" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">🚀 Mở Web App ↗</a>`
+          : `<a class="btn btn-primary" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">⬇ Tải xuống (.zip)</a>`;
+
         card.innerHTML = `
           <div class="card-top">
-            <span class="cat-tag">${escapeHtml(p.category)}</span>
+            <div class="badge-group">
+              <span class="cat-tag">${escapeHtml(p.category)}</span>
+              ${badgeHtml}
+            </div>
             <span class="meta-ver">${escapeHtml(p.version)} · ${escapeHtml(p.fileSize)}</span>
           </div>
           <h2>${escapeHtml(p.title)}</h2>
@@ -986,11 +1197,9 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn btn-outline" data-open="${escapeHtml(p.id)}">
-              📖 Xem chi tiết hướng dẫn
+              📖 Xem hướng dẫn
             </button>
-            <a class="btn btn-primary" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">
-              ⬇ Tải xuống
-            </a>
+            ${actionBtn}
           </div>
         `;
         card.querySelector("[data-open]").addEventListener("click", () => openModal(p));
@@ -1003,15 +1212,19 @@
       $("modalTitle").textContent = project.title;
       $("modalShortDesc").textContent = project.shortDesc;
 
-      const stepsEl = $("modalUsageSteps");
-      stepsEl.innerHTML = project.usageSteps.map((s) => `<li>${s}</li>`).join("");
-
+      $("modalUsageSteps").innerHTML = project.usageSteps.map((s) => `<li>${s}</li>`).join("");
       $("modalOriginNote").innerHTML = project.originNote;
+      $("modalCustomization").innerHTML = project.customizationGuide.map((c) => `<li>${c}</li>`).join("");
 
-      const customEl = $("modalCustomization");
-      customEl.innerHTML = project.customizationGuide.map((c) => `<li>${c}</li>`).join("");
-
-      $("modalFileInfo").textContent = `Tệp: ${project.fileName} (${project.fileSize})`;
+      if (project.isWebApp) {
+        $("modalFileInfo").textContent = `Hình thức: ${project.fileName}`;
+        $("modalDownloadBtn").textContent = "🚀 Mở dùng ngay trên trình duyệt ↗";
+        $("modalDownloadBtn").className = "btn btn-live";
+      } else {
+        $("modalFileInfo").textContent = `Tệp: ${project.fileName} (${project.fileSize})`;
+        $("modalDownloadBtn").textContent = "⬇ Tải xuống bản sạch (.zip)";
+        $("modalDownloadBtn").className = "btn btn-primary";
+      }
       $("modalDownloadBtn").href = project.downloadUrl;
 
       $("detailModal").classList.add("open");
@@ -1039,7 +1252,7 @@
       });
     }
 
-    initTheme();
+    initAppearance();
     initModalAndSearch();
     renderCategories();
     renderProjects();
