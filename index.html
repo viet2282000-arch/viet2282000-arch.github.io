@@ -192,6 +192,29 @@
       color: #ffffff;
     }
 
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .nav-btn.is-plx-folder {
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+      color: var(--text);
+    }
+
+    .nav-btn.is-plx-folder:hover {
+      background: var(--accent-soft);
+    }
+
+    .nav-btn.is-plx-folder.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+    }
+
     .theme-row {
       display: flex;
       align-items: center;
@@ -427,6 +450,29 @@
       letter-spacing: -0.01em;
     }
 
+    .card h2.card-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .plx-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plx-title-logo {
+      margin-top: 1px;
+      filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.08));
+    }
+
+    .plx-modal-logo {
+      margin-top: 2px;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.1));
+    }
+
     .card-desc {
       margin: 0;
       color: var(--text-muted);
@@ -572,6 +618,9 @@
       margin: 6px 0 0;
       font-size: 1.2rem;
       line-height: 1.3;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
     }
 
     .close-btn {
@@ -832,6 +881,7 @@
         category: "🌐 Web App Trực tuyến",
         badge: "Live Web App",
         isWebApp: true,
+        isPetrolimex: true,
         version: "PWA Live",
         fileName: "Chạy trực tiếp trên trình duyệt (Điện thoại & Máy tính)",
         fileSize: "Online / Offline PWA",
@@ -856,6 +906,7 @@
         category: "Hợp đồng & Pháp chế",
         badge: "Nổi bật",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "QuanLyHopDong_AI_v1.0.0.zip",
         fileSize: "268 KB",
@@ -882,6 +933,7 @@
         category: "Hợp đồng & Pháp chế",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "SoanHopDong_BanBuon_v1.0.0.zip",
         fileSize: "83 KB",
@@ -908,6 +960,7 @@
         category: "Hóa đơn & Kế toán",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "ChuyenTiep_HoaDon_Outlook_v1.0.0.zip",
         fileSize: "26 KB",
@@ -934,6 +987,7 @@
         category: "Hóa đơn & Kế toán",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "Tai_HoaDon_HangLoat_v1.0.0.zip",
         fileSize: "60 KB",
@@ -959,6 +1013,7 @@
         category: "Giá bán & Nghiệp vụ",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "DienGia_KySo_v1.0.0.zip",
         fileSize: "388 KB",
@@ -985,6 +1040,7 @@
         category: "Giá bán & Nghiệp vụ",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "CaiGia_EGAS_Automator_v1.0.0.zip",
         fileSize: "116 KB",
@@ -1011,6 +1067,7 @@
         category: "Báo cáo & Đối soát",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "DoiChieu_DonHang_DMN_v1.0.0.zip",
         fileSize: "213 KB",
@@ -1037,6 +1094,7 @@
         category: "Tiện ích Văn phòng",
         badge: "",
         isWebApp: false,
+        isPetrolimex: true,
         version: "v1.0.0",
         fileName: "In_PDF_HangLoat_v1.0.0.zip",
         fileSize: "29 KB",
@@ -1120,21 +1178,39 @@
       });
     }
 
+    const PLX_FOLDER_KEY = "PETROLIMEX";
+
+    function plxLogoSvg(size = 22, extraClass = "plx-title-logo") {
+      return `<span class="plx-logo-wrap ${extraClass}" title="Dự án gắn với nghiệp vụ Petrolimex" aria-label="Petrolimex"><svg viewBox="0 0 256 256" width="${size}" height="${size}" fill="none" aria-hidden="true"><rect x="8" y="8" width="240" height="240" rx="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="11"/><polygon points="78,77 111,44 178,44 178,110 145,143 145,77" fill="#03045e"/><polygon points="78,112 111,112 111,178 78,211" fill="#ea5929"/></svg></span>`;
+    }
+
     function renderCategories() {
-      const counts = { "Tất cả": PROJECTS.length };
+      const plxCount = PROJECTS.filter((p) => p.isPetrolimex).length;
+      const items = [
+        { key: "Tất cả", html: `<span class="nav-label"><span>★ Tất cả công cụ</span></span>`, count: PROJECTS.length, extraClass: "" },
+        { key: PLX_FOLDER_KEY, html: `<span class="nav-label">${plxLogoSvg(18, "plx-nav-logo")}<span>📁 Dự án Petrolimex</span></span>`, count: plxCount, extraClass: " is-plx-folder" }
+      ];
+      const counts = {};
       for (const p of PROJECTS) {
         counts[p.category] = (counts[p.category] || 0) + 1;
       }
+      for (const cat of Object.keys(counts)) {
+        items.push({
+          key: cat,
+          html: `<span class="nav-label"><span>${escapeHtml(cat)}</span></span>`,
+          count: counts[cat],
+          extraClass: ""
+        });
+      }
       const container = $("categoryFilters");
       container.innerHTML = "";
-      for (const cat of Object.keys(counts)) {
+      for (const item of items) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "nav-btn" + (state.category === cat ? " active" : "");
-        const label = cat === "Tất cả" ? "★ Tất cả công cụ" : cat;
-        btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="nav-count">${counts[cat]}</span>`;
+        btn.className = "nav-btn" + item.extraClass + (state.category === item.key ? " active" : "");
+        btn.innerHTML = `${item.html}<span class="nav-count">${item.count}</span>`;
         btn.addEventListener("click", () => {
-          state.category = cat;
+          state.category = item.key;
           renderCategories();
           renderProjects();
         });
@@ -1151,13 +1227,30 @@
     function renderProjects() {
       const q = normalizeVi(state.query.trim());
       const filtered = PROJECTS.filter((p) => {
-        if (state.category !== "Tất cả" && p.category !== state.category) return false;
+        if (state.category === PLX_FOLDER_KEY) {
+          if (!p.isPetrolimex) return false;
+        } else if (state.category !== "Tất cả" && p.category !== state.category) {
+          return false;
+        }
         if (!q) return true;
         const haystack = normalizeVi(
-          [p.title, p.category, p.shortDesc, p.fileName, ...(p.tech || [])].join(" ")
+          [p.title, p.category, p.shortDesc, p.fileName, p.isPetrolimex ? "petrolimex plx" : "", ...(p.tech || [])].join(" ")
         );
         return haystack.includes(q);
       });
+
+      const statsEl = $("statsChip");
+      if (state.query.trim()) {
+        statsEl.textContent = `Tìm thấy ${filtered.length}/${PROJECTS.length} công cụ`;
+      } else if (state.category === PLX_FOLDER_KEY) {
+        statsEl.textContent = `📁 Dự án Petrolimex · ${filtered.length} công cụ`;
+      } else if (state.category !== "Tất cả") {
+        statsEl.textContent = `${state.category} · ${filtered.length} công cụ`;
+      } else {
+        const liveCount = PROJECTS.filter((p) => p.isWebApp).length;
+        const zipCount = PROJECTS.length - liveCount;
+        statsEl.textContent = `${zipCount} Tool (.zip) + ${liveCount} Live Web App`;
+      }
 
       const grid = $("projectGrid");
       grid.innerHTML = "";
@@ -1190,7 +1283,7 @@
             </div>
             <span class="meta-ver">${escapeHtml(p.version)} · ${escapeHtml(p.fileSize)}</span>
           </div>
-          <h2>${escapeHtml(p.title)}</h2>
+          <h2 class="card-title">${p.isPetrolimex ? plxLogoSvg(22, "plx-title-logo") : ""}<span>${escapeHtml(p.title)}</span></h2>
           <p class="card-desc">${escapeHtml(p.shortDesc)}</p>
           <div class="tech-list">
             ${p.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
@@ -1209,7 +1302,7 @@
 
     function openModal(project) {
       $("modalCategory").textContent = `${project.category} · ${project.version}`;
-      $("modalTitle").textContent = project.title;
+      $("modalTitle").innerHTML = `${project.isPetrolimex ? plxLogoSvg(24, "plx-modal-logo") : ""}<span>${escapeHtml(project.title)}</span>`;
       $("modalShortDesc").textContent = project.shortDesc;
 
       $("modalUsageSteps").innerHTML = project.usageSteps.map((s) => `<li>${s}</li>`).join("");
